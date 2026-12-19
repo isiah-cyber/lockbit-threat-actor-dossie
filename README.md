@@ -2,7 +2,7 @@
 
 An open-source intelligence report on the LockBit ransomware-as-a-service operation: how it is organized, how it has evolved, how its affiliates break in, and how defenders can detect and disrupt it. It includes ATT&CK and D3FEND mappings, starter Splunk detections, and an ATT&CK Navigator layer.
 
-**Read first:** [reports/LockBit_Threat_Actor.md](reportsLockBit_Threat_Actor.md)
+**Read first:** [main/LockBit_Threat_Actor.md](LockBit_Threat_Actor.md)
 
 ## Bottom line
 
