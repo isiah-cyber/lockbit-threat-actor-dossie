@@ -1,6 +1,6 @@
-# LockBit Ransomware: Threat Actor Dossier
+# LockBit Ransomware: Threat Actor
 
-**Author:** Isiah Collins  |  **Date:** December 19, 2026  |  **Sharing:** open-source analysis, TLP:CLEAR
+**Author:** Isiah Collins  |  **Date:** December 19, 2026  |  **Sharing:** open-source analysis
 
 LockBit is a ransomware-as-a-service operation that was the most deployed ransomware variant worldwide in 2022, was disrupted by an international law enforcement operation in February 2024, and has since resurfaced as LockBit 5.0 at a smaller but real scale.
 
