@@ -16,7 +16,7 @@ An open-source intelligence report on the LockBit ransomware-as-a-service operat
 
 | Path | Contents |
 | --- | --- |
-| [reports/LockBit_Threat_Actor_Dossier.md](reports/LockBit_Threat_Actor_Dossier.md) | The full dossier: key judgments, organization, history, personnel, capabilities, kill chain, ATT&CK, D3FEND, detections, outlook, glossary, references |
+| [main/LockBit_Threat_Actor.md](LockBit_Threat_Actor.md) | The full dossier: key judgments, organization, history, personnel, capabilities, kill chain, ATT&CK, D3FEND, detections, outlook, glossary, references |
 | [detections/splunk_lockbit_detections.md](detections/splunk_lockbit_detections.md) | Seven starter Splunk searches for pre-encryption behaviors, with false-positive notes |
 | [attack/lockbit3_attack_navigator_layer.json](attack/lockbit3_attack_navigator_layer.json) | ATT&CK Navigator layer of documented LockBit 3.0 techniques. Load it at the [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) |
 
