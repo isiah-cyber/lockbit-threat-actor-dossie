@@ -1,0 +1,221 @@
+{
+  "name": "LockBit 3.0 - documented techniques",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.9.1",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques documented for LockBit 3.0 in CISA AA23-075A and MITRE ATT&CK S1202. IDs limited to long-standing ATT&CK IDs; newer renumbered techniques (e.g. T1685, T1688) are discussed in the dossier.",
+  "sorting": 0,
+  "hideDisabled": false,
+  "showTooltips": true,
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#d9534f"
+    ],
+    "minValue": 0,
+    "maxValue": 1
+  },
+  "legendItems": [
+    {
+      "label": "Documented LockBit 3.0 behavior",
+      "color": "#d9534f"
+    }
+  ],
+  "techniques": [
+    {
+      "techniqueID": "T1133",
+      "score": 1,
+      "comment": "Exploiting exposed RDP (CISA AA23-075A)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1189",
+      "score": 1,
+      "comment": "Drive-by compromise (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1190",
+      "score": 1,
+      "comment": "Public-facing apps, e.g. Citrix Bleed CVE-2023-4966 (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1566",
+      "score": 1,
+      "comment": "Phishing (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1078",
+      "score": 1,
+      "comment": "Valid accounts (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1078.003",
+      "score": 1,
+      "comment": "Local accounts for lateral movement (MITRE S1202)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 1,
+      "comment": "PowerShell applies Group Policy changes (MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1569.002",
+      "score": 1,
+      "comment": "PsExec service execution (MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1072",
+      "score": 1,
+      "comment": "Chocolatey for software deployment (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 1,
+      "comment": "Windows service (MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1548.002",
+      "score": 1,
+      "comment": "UAC bypass via COM interface (MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.003",
+      "score": 1,
+      "comment": "CMSTP UAC bypass attempt (MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1027.002",
+      "score": 1,
+      "comment": "Software packing (MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1140",
+      "score": 1,
+      "comment": "Runtime payload decryption (MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1480.001",
+      "score": 1,
+      "comment": "Password-gated execution (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.004",
+      "score": 1,
+      "comment": "Self-deletion (CISA/MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1112",
+      "score": 1,
+      "comment": "Registry changes for Defender and SmartScreen (MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1484.001",
+      "score": 1,
+      "comment": "Propagation via Group Policy (MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1003.001",
+      "score": 1,
+      "comment": "LSASS dumping with ProcDump (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1046",
+      "score": 1,
+      "comment": "SoftPerfect network scanning (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1082",
+      "score": 1,
+      "comment": "System information discovery (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1614.001",
+      "score": 1,
+      "comment": "Language check, exits on excluded locales (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.001",
+      "score": 1,
+      "comment": "Splashtop remote desktop (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.002",
+      "score": 1,
+      "comment": "SMB admin shares (MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1071.002",
+      "score": 1,
+      "comment": "FileZilla file transfer (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1572",
+      "score": 1,
+      "comment": "Plink SSH tunneling (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1567.002",
+      "score": 1,
+      "comment": "rclone and MEGA exfiltration (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1048",
+      "score": 1,
+      "comment": "WinSCP exfiltration (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1486",
+      "score": 1,
+      "comment": "AES-256, ChaCha20 or RSA-2048 encryption (MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1489",
+      "score": 1,
+      "comment": "Stops SQL, Exchange, backup and Office services (CISA)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1490",
+      "score": 1,
+      "comment": "Shadow copy deletion via WMI (CISA/MITRE)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1491.001",
+      "score": 1,
+      "comment": "Ransom wallpaper (CISA)",
+      "enabled": true
+    }
+  ]
+}
