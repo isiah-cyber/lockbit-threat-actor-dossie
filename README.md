@@ -23,6 +23,7 @@ An open-source intelligence report on the LockBit ransomware-as-a-service operat
  ## ATT&CK Navigator layer
  
 To explore it interactively, open the [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/), choose **Open Existing Layer → Upload from local**, and select `lockbit3_attack_navigator_layer.json`.
+Visual Layout, ![ATT&CK Navigator layer](attack_navigator_layer.png)
 
 ## Skills demonstrated
 
