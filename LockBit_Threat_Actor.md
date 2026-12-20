@@ -44,6 +44,7 @@ Technical claims in Sections 6 to 8 trace to Tier 1 sources unless a row names a
 - Sources disagree on LockBit’s 2026 activity level. Section 3 explains the conflict.
 - ATT&CK technique IDs change between releases. Older government advisories use older IDs. Section 7 flags where this matters.
 - This report does not include malware reverse engineering. Capability claims come from published analysis.
+- Method: drafted with AI assistance (Claude, by Anthropic), then reviewed and edited by the author, who checked key claims against the cited sources.
 
 ## 2. Organization and structure
 
@@ -82,7 +83,10 @@ LockBit grew from a 2019 predecessor strain into the world’s most deployed ran
 | Nov 2023 | Advisory AA23-325A: affiliates exploit the Citrix Bleed flaw (CVE-2023-4966). | CISA |
 | Feb 2024 | Operation Cronos disrupts LockBit’s infrastructure. | DOJ; Europol; NCA |
 | May 2024 | Khoroshev indicted, sanctioned by the US, UK, and Australia; US reward offered. | DOJ |
+| Jul 2024 | Affiliates Ruslan Astamirov and Mikhail Vasiliev plead guilty in federal court in New Jersey. | DOJ |
 | Late 2024 | LockBit 4.0 announced. | Tier 2; Joint Technical Advisory, May 2025 |
+| Dec 2024 | Criminal complaint against alleged developer Rostislav Panev unsealed (December 20); he had been arrested in Israel in August. | DOJ |
+| Mar 2025 | Panev extradited to the United States. | DOJ |
 | May 2025 | Affiliate “Lite” panel hacked and database leaked. | Trellix |
 | Sep 2025 | LockBit 5.0 announced; the administrator calls for new affiliates. | Check Point |
 | Late 2025 | New leak site launched under the 5.0 brand. | Tier 2 and 3 (dates vary) |
@@ -97,7 +101,7 @@ LockBit grew from a 2019 predecessor strain into the world’s most deployed ran
 
 ## 4. Key personnel
 
-The US has charged six people in connection with LockBit, and all charges below are allegations. Statuses are as listed on the DOJ’s LockBit release (last updated February 2025) and should be rechecked before publication.
+The US has charged seven people in connection with LockBit. Charges are allegations unless a defendant has pleaded guilty. Status information below comes from DOJ releases and press reporting through March 2025; later developments, including sentencing outcomes, were not confirmed in the sources reviewed, so check the DOJ’s LockBit case page for current status.
 
 | Person | Aliases | Alleged role | Status per DOJ |
 | --- | --- | --- | --- |
@@ -105,8 +109,9 @@ The US has charged six people in connection with LockBit, and all charges below 
 | Mikhail Matveev | Wazawaka, m1x | Charged as a LockBit actor. | Indicted May 2023; reward up to $10 million offered. |
 | Artur Sungatov |  | Charged with deploying LockBit attacks. | Indicted February 2024. |
 | Ivan Kondratyev | Bassterlord | Charged with deploying LockBit attacks, including a 2020 attack on a California victim. | Indicted February 2024. |
-| Ruslan Astamirov |  | Charged as a LockBit affiliate. | Criminal complaint June 2023; in custody awaiting trial at last DOJ update. |
-| Mikhail Vasiliev |  | Charged as a LockBit actor; dual Russian-Canadian national. | Complaint November 2022; in Canada awaiting extradition at last DOJ update. |
+| Ruslan Astamirov | BETTERPAY, offtitan, Eastfarmer | Affiliate. DOJ says he deployed LockBit against at least 12 victims between 2020 and 2023. | Charged June 2023; pleaded guilty July 18, 2024 to conspiracy to commit computer fraud and abuse and conspiracy to commit wire fraud; sentencing was scheduled for January 8, 2025 (outcome not confirmed in sources reviewed). |
+| Mikhail Vasiliev | Ghostrider, Free, Newwave110 | Affiliate; dual Russian-Canadian national. DOJ says he deployed LockBit against at least 12 victims between 2021 and 2023. | Arrested in Canada November 2022 and sentenced there to four years in March 2024; extradited to the US in June 2024; pleaded guilty July 18, 2024 to a four-count information; sentencing was scheduled for January 8, 2025 (outcome not confirmed in sources reviewed). |
+| Rostislav Panev |  | Alleged developer. DOJ says he designed LockBit malware code and maintained its infrastructure from about 2019 to at least February 2024, and received about $10,000 a month in cryptocurrency for it. | Arrested in Israel August 2024; complaint unsealed December 20, 2024; extradited to the US March 2025 and detained pending trial. Press reports a 41-count indictment (Tier 3, item 22); later case status not confirmed. |
 
 **Khoroshev indictment detail.** The 26 counts break down as one count of conspiracy to commit fraud, extortion, and related activity in connection with computers, one count of conspiracy to commit wire fraud, eight counts of intentional damage to a protected computer, eight counts of extortion related to confidential information from a protected computer, and eight counts of extortion related to damage to a protected computer. The maximum penalty is 185 years in prison. The DOJ alleges more than 2,500 victims in at least 120 countries, at least $500 million in ransom payments, and at least $100 million in developer shares for Khoroshev personally. The DOJ release is inconsistent on victim count, saying “over 2,000” in its summary and “more than 2,500” in its body, so cite the figure with that caveat.
 
@@ -205,9 +210,9 @@ Where ATT&CK describes what LockBit does, D3FEND describes what defenders can do
 | Tunneling and exfiltration (T1572, T1567.002, T1048) | M1031 Network Intrusion Prevention; M1021 Restrict Web-Based Content | D3-OTF Outbound Traffic Filtering; D3-NTA Network Traffic Analysis; D3-DNSDL DNS Denylisting | Filter outbound traffic, block anonymous file-sharing and cloud-sync services that are not business-approved, and alert on large outbound transfers. |
 | Lateral movement over SMB and Group Policy (T1021.002, T1484.001) | M1035 Limit Access to Resource Over Network | D3-NI Network Isolation | Segment the network and restrict administrative shares. CISA lists segmentation among its key mitigations. |
 | Credential dumping, recovery sabotage, and encryption on the endpoint (T1003.001, T1490, T1486) | M1040 Behavior Prevention on Endpoint | D3-RAPA Resource Access Pattern Analysis; D3-ANET Authentication Event Thresholding; D3-AZET Authorization Event Thresholding | Endpoint detection rules for LSASS access, shadow copy deletion, and mass file modification. |
-| Loss of data and recovery capability (T1486, T1490) | M1053 Data Backup | Look up the mapping on d3fend.mitre.org | Multiple offline, encrypted, immutable backups with tested restoration, as CISA recommends. |
+| Loss of data and recovery capability (T1486, T1490) | M1053 Data Backup | D3FEND Restore techniques, such as file and disk image restoration (see d3fend.mitre.org for the exact pages) | Multiple offline, encrypted, immutable backups with tested restoration, as CISA recommends. |
 
-**How this mapping was built.** It uses the ATT&CK-mitigation-to-D3FEND mapping rather than a technique-by-technique review of every D3FEND page, so it shows which countermeasure families apply and not a complete defensive design. Before publishing, open each D3FEND technique page and confirm its definition fits the behavior you are matching it to. D3FEND is a catalog of options, and a mapping is not proof that a control works against a specific affiliate.
+**How this mapping was built.** It uses the ATT&CK-mitigation-to-D3FEND mapping rather than a technique-by-technique review of every D3FEND page, so it shows which countermeasure families apply and not a complete defensive design. Readers should open each D3FEND technique page and confirm that its definition fits the behavior it is matched to. D3FEND is a catalog of options, and a mapping is not proof that a control works against a specific affiliate.
 
 ## 9. Detection and hunting
 
@@ -341,6 +346,8 @@ Accessed December 2026. Tier 1 sources first.
 6. US Department of Justice. *U.S. Charges Russian National with Developing and Operating LockBit Ransomware*, May 7, 2024 (page updated February 6, 2025). https://www.justice.gov/opa/pr/us-charges-russian-national-developing-and-operating-lockbit-ransomware
 7. MITRE ATT&CK. *LockBit 3.0* (S1202), version 1.1, modified October 21, 2025. https://attack.mitre.org/software/S1202/
 8. MITRE D3FEND. *ATT&CK Mitigations to D3FEND Technique Mappings*. https://d3fend.mitre.org/mappings/attack-mitigations
+8a. US Attorney’s Office, District of New Jersey. *Two Foreign Nationals Plead Guilty to Participation in LockBit Ransomware Group*, July 2024. https://www.justice.gov/usao-nj/pr/two-foreign-nationals-plead-guilty-participation-lockbit-ransomware-group
+8b. US Attorney’s Office, District of New Jersey. *Dual Russian and Israeli National Extradited to the United States for His Role in LockBit Ransomware*, March 2025. https://www.justice.gov/usao-nj/pr/dual-russian-and-israeli-national-extradited-united-states-his-role-lockbit-ransomware
 
 **Tier 2: vendor and academic research**
 
@@ -360,6 +367,6 @@ Accessed December 2026. Tier 1 sources first.
 19. Dark Reading. *FBI: Breaking Affiliate Trust Sped Along LockBit’s Takedown*, 2026. https://darkreading.com/cybersecurity-operations/fbi-breaking-affiliate-trust-lockbit-takedown
 20. Help Net Security. *LockBit panel data leak shows Chinese orgs among the most targeted*. https://www.helpnetsecurity.com/?p=333567
 21. Privacy Affairs. *LockBit Ransomware: Status, Timeline and Claimed Attacks (2026)*, November 12, 2026. https://www.privacyaffairs.com/lockbit-ransomware/
+22. BankInfoSecurity. *Alleged LockBit Coder Faces 41-Count Indictment in US*. https://www.bankinfosecurity.com/alleged-lockbit-coder-faces-41-count-indictment-in-us-a-27126
 
-**Source-quality note.** Items 15 to 21 are press and tracker reporting. Where a fact depends on them, this report says so, and the key claims should be checked against Tier 1 sources before reuse.
-
+**Source-quality note.** Items 15 to 22 are press and tracker reporting. Where a fact depends on them, this report says so, and the key claims should be checked against Tier 1 sources before reuse.
